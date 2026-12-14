@@ -203,7 +203,7 @@ fun MuseFusionApp(
                 AppTab.DIME10_VFV -> Dime10MarketplaceScreen(viewModel = viewModel)
                 AppTab.WEB3_REPOS -> Web3ReposScreen(viewModel = viewModel)
                 AppTab.REALIO_LAB -> RealioLabScreen(viewModel = viewModel)
-                AppTab.BRAND_VAULT -> BrandVaultScreen()
+                AppTab.BRAND_VAULT -> BrandVaultScreen(viewModel = viewModel)
             }
         }
     }

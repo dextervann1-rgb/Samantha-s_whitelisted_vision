@@ -75,7 +75,7 @@ class ZkProofDataServiceImpl : ZkProofDataService {
                 AttributeType.KYC_ACCREDITATION -> ZkProofType.SNARK_PLONK
                 AttributeType.TENANT_ISOLATION -> ZkProofType.STARK_FRI
                 AttributeType.RGB_REPUTATION_SCORE -> ZkProofType.SNARK_GROTH16
-                AttributeType.DEVELOPER_TIER_L6 -> ZkProofType.SNARK_GROTH16
+                AttributeType.DEVELOPER_TIER_L8 -> ZkProofType.SNARK_GROTH16
             },
             publicInputs = mapOf(
                 "public_commitment" to publicCommitment.take(18) + "...",
@@ -93,7 +93,7 @@ class ZkProofDataServiceImpl : ZkProofDataService {
                 AttributeType.KYC_ACCREDITATION -> 4192
                 AttributeType.TENANT_ISOLATION -> 8192
                 AttributeType.RGB_REPUTATION_SCORE -> 2840
-                AttributeType.DEVELOPER_TIER_L6 -> 5120
+                AttributeType.DEVELOPER_TIER_L8 -> 5120
             },
             curve = when (attributeType) {
                 AttributeType.TENANT_ISOLATION -> "Mersenne-31"
@@ -281,11 +281,11 @@ class ZkProofDataServiceImpl : ZkProofDataService {
         ),
         PrivacyPreservingAttribute(
             id = "attr-dev-03",
-            attributeType = AttributeType.DEVELOPER_TIER_L6,
-            rawValue = "Staff Architect / Dexter Lamar Vann (Hidden)",
+            attributeType = AttributeType.DEVELOPER_TIER_L8,
+            rawValue = "Distinguished Architect / Dexter Lamar Vann (Hidden)",
             blindingSalt = "0x1a9c4f7e28b50d36",
             publicCommitment = "0xfe8210c9a45b73610928d7a3e5c01f84",
-            predicate = "Developer Rating >= 9.4 (L6+ Principal)",
+            predicate = "Developer Rating >= 9.8 (L8 Distinguished Architect)",
             proofHash = "0x12c8e4091a75bf23849102cba0487e9128470bc3",
             isVerified = true,
             lastVerifiedTimestamp = System.currentTimeMillis() - 1800000

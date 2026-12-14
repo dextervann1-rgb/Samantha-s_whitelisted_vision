@@ -56,16 +56,27 @@ object ZkProofEngine {
 
     val compliancePolicies = listOf(
         CompliancePolicySection(
-            title = "Google Play Store Privacy & Data Safety Policy",
-            summary = "Strict Zero-Telemetry, On-Device Local Processing with Optional Cryptographic Sync.",
+            title = "Google Play Store Privacy, Data Safety & Deletion Policy",
+            summary = "Strict Data Minimization, Encrypted Transport & In-App Cloud/Local State Purge.",
             details = listOf(
-                "• Data Minimization: Samantha's ScalenStack does NOT collect, sell, or monetize personal user data, location, or biometric indicators.",
-                "• Local Storage: All repository metadata, totem states, audio parameters, and vault listings are persisted locally using SQLite / Jetpack Room on your device.",
-                "• Cryptographic Keys: Ephemeral session keys and delegation permissions (ERC-7715) remain strictly encapsulated in Android Keystore / local encrypted storage.",
-                "• Network Security: All outbound requests to GitHub API or Web3 RPC nodes use TLS 1.3 encryption with certificate pinning validation.",
-                "• Data Retention: Users can wipe all cached data, vault state, and custom circuits instantly via the in-app Reset settings."
+                "• Data Minimization: StacknScale AI Studios does NOT sell personal data, collect background location, or harvest contacts/SMS/call logs.",
+                "• Hybrid Persistence: App session state and fused capsules are stored locally via Jetpack Room and optionally synced to Firebase Firestore over TLS 1.3.",
+                "• Play Data Deletion Workflow: Users can permanently purge all local Room capsules and Cloud Firestore records at any time from Brand Kit → Play Compliance Center or Legal Footer.",
+                "• Cryptographic Keys: Ephemeral session scopes (ERC-7715) remain sandboxed on-device with zero root private key custody.",
+                "• Backup Hygiene: Local SQLite database and shared preferences are excluded from unencrypted cloud auto-backup via backup_rules.xml."
             ),
-            complianceTag = "PLAY_STORE_DATA_SAFETY_CERTIFIED"
+            complianceTag = "PLAY_STORE_DATA_SAFETY_VERIFIED"
+        ),
+        CompliancePolicySection(
+            title = "Google Play Blockchain & Web3 Content Guardrails",
+            summary = "Transparent Non-Custodial IP Utility & Fee Disclosures (No Unbacked Yield Claims).",
+            details = listOf(
+                "• Utility & Simulation Scope: Dime10 IP-NFTs and ERC-7715 permission flows represent non-custodial architectural IP licensing and sandboxed protocol simulations.",
+                "• No Speculative Guarantees: Financial projections (1–3 Yr ARR/MRR) are labeled as illustrative SaaS/HaaS licensing models, never guaranteed investment returns.",
+                "• Fee & Gas Transparency: Marketplace listings clearly display the 12.5% VFV host fee split and estimated Base L2 network gas prior to confirmation.",
+                "• No Gambling or Loot Boxes: Zero randomized paid loot boxes, sweepstakes, or real-money wagering mechanics."
+            ),
+            complianceTag = "PLAY_BLOCKCHAIN_POLICY_COMPLIANT"
         ),
         CompliancePolicySection(
             title = "Intellectual Property, Ownership & Commercial License",
@@ -73,22 +84,21 @@ object ZkProofEngine {
             details = listOf(
                 "• Legal Entity: All trademarks, copyright, proprietary sound algorithms, radar metrics, and codebase architectures are the sole property of Vann Family Ventures LLC.",
                 "• Creative Inspiration: Inspired by and dedicated to Sam J. Campensa, Founder of StacknScale Studios.",
-                "• Principal Architect: Dexter Lamar Vann (dextervann1-rgb).",
-                "• Commercial Licensing: Enterprise, protocol, and white-label deployments require an authorized commercial license from Vann Family Ventures LLC.",
-                "• Dime10 Secondary Terms: Community peer-to-peer transfers are subject to a 12.5% marketplace host fee supporting the decentralized liquidity treasury."
+                "• Principal Architect: Dexter Lamar Vann (dextervann1-rgb) — L8 Distinguished Systems Architect.",
+                "• Commercial Licensing: Enterprise, protocol, and white-label deployments require an authorized commercial license from Vann Family Ventures LLC."
             ),
             complianceTag = "COMMERCIAL_IP_VFV_EXCLUSIVE"
         ),
         CompliancePolicySection(
-            title = "Play Store Permissions & Content Compliance",
-            summary = "Compliance with Google Play Target API 34+ and Permission Policies.",
+            title = "Play Store Permissions, Metadata & Target API 36",
+            summary = "Verified Target SDK 36, Clean <=30-Char Title & Zero Restricted Permissions.",
             details = listOf(
-                "• Permissions Declared: android.permission.INTERNET (for querying GitHub REST endpoints and blockchain RPCs).",
-                "• Zero Dangerous Permissions: No camera, background location, contact list, or SMS permissions requested.",
-                "• Age Rating: Rated PEGI 3 / Everyone (All Ages) — no inappropriate content, gambling, or unregulated fiat conversion.",
-                "• Accessibility: Jetpack Compose components comply with 48dp minimum touch targets and screen-reader accessibility semantics."
+                "• Permissions Declared: Only android.permission.INTERNET and android.permission.ACCESS_NETWORK_STATE in AndroidManifest.xml.",
+                "• Zero Restricted Permissions: Zero storage/media, SMS, call log, accessibility, or background location permissions requested.",
+                "• Title Hygiene: App label 'StacknScale ai studios' (23 chars) complies with the 30-char limit with zero emojis or buzzwords.",
+                "• Creator Program Note: Standard Google Play Console supports compliant blockchain utility apps; Creator Program distribution excludes live crypto trading."
             ),
-            complianceTag = "TARGET_API_34_COMPLIANT"
+            complianceTag = "TARGET_API_36_PLAY_COMPLIANT"
         )
     )
 

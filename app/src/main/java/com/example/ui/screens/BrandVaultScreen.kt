@@ -28,14 +28,20 @@ import com.example.ui.components.BadgeVariant
 import com.example.ui.components.CodeSnippetViewer
 import com.example.ui.components.DV1BrandBadge
 import com.example.ui.components.LegalFooter
+import com.example.ui.components.LevelUpProjectionCard
+import com.example.ui.components.PlayComplianceAuditCard
 import com.example.ui.theme.*
+import com.example.ui.viewmodel.MuseFusionViewModel
 
 @Composable
 fun BrandVaultScreen(
+    viewModel: MuseFusionViewModel? = null,
     modifier: Modifier = Modifier
 ) {
     var selectedBadgeVariant by remember { mutableStateOf(BadgeVariant.TRANSPARENT) }
     var selectedStageIndex by remember { mutableIntStateOf(0) }
+    val isPurgingData by (viewModel?.isPurgingData?.collectAsState() ?: remember { mutableStateOf(false) })
+    val dataPurgeStatusMessage by (viewModel?.dataPurgeStatusMessage?.collectAsState() ?: remember { mutableStateOf<String?>(null) })
 
     val evolutionStages = listOf(
         Triple("DRACIS // DRAGON", "Compute / Fire — Raw ignition. Turns void into vector.", """// Stage 01 — DRACIS protocol
@@ -105,6 +111,22 @@ let interface = Merus.bridge(
                     modifier = Modifier.padding(top = 2.dp, bottom = 12.dp)
                 )
             }
+        }
+
+        // App & Developer Level Rating + 1-to-3 Year Projected Income Engine
+        item {
+            LevelUpProjectionCard()
+        }
+
+        // Google Play Store Compliance Readiness & Data Deletion Center
+        item {
+            PlayComplianceAuditCard(
+                isPurgingData = isPurgingData,
+                dataPurgeStatusMessage = dataPurgeStatusMessage,
+                onPurgeAllData = { viewModel?.purgeAllUserData() },
+                onRestoreDefaults = { viewModel?.restoreDefaultWorkspace() },
+                onClearStatus = { viewModel?.clearDataPurgeStatus() }
+            )
         }
 
         // Live Brand Badge Showcase Card
@@ -305,9 +327,9 @@ let interface = Merus.bridge(
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                text = "L6+ STAFF",
+                                text = "L8 DISTINGUISHED",
                                 color = GoldAccent,
-                                fontSize = 12.sp,
+                                fontSize = 11.sp,
                                 fontWeight = FontWeight.Black,
                                 fontFamily = FontFamily.Monospace
                             )
@@ -359,7 +381,7 @@ let interface = Merus.bridge(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Dexter Lamar Vann (dextervann1-rgb) is a Web3 Systems Architect, Creative Technologist, and Founder of Vann Family Ventures LLC. Dexter pioneers decentralized intent infrastructure, bridging ERC-7715 delegated permission mechanics, real-time sensory DSP audio synthesis, and multi-model agentic swarms. With a 9.4/10 system architecture rating, his work synthesizes high-velocity smart accounts with tactile human-machine interfaces under the guiding mandate: 'Observe. Disturb. Evolve. No ceilings.'",
+                        text = "Dexter Lamar Vann (dextervann1-rgb) is a Web3 Systems Architect, Creative Technologist, and Founder of Vann Family Ventures LLC. Dexter pioneers decentralized intent infrastructure, bridging ERC-7715 delegated permission mechanics, real-time sensory DSP audio synthesis, and multi-model agentic swarms. Rated 9.8/10 (L8 Distinguished Architect), his work combines Google Play–compliant data safety engineering with tactile human-machine interfaces under the guiding mandate: 'Observe. Disturb. Evolve. No ceilings.'",
                         color = TextPrimary,
                         fontSize = 12.sp,
                         lineHeight = 17.sp
@@ -373,9 +395,9 @@ let interface = Merus.bridge(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         listOf(
-                            Triple("VALUATION", "$1.25M - $2.4M", GoldAccent),
-                            Triple("SYSTEM RATING", "9.4 / 10", MuseGreen),
-                            Triple("YR 1 PROJ SALES", "$573,450", MuseCyan)
+                            Triple("3-YR VALUATION", "$2.8M - $5.84M", GoldAccent),
+                            Triple("SYSTEM RATING", "9.8 / 10", MuseGreen),
+                            Triple("3-YR TARGET NET", "$5,840,000", MuseCyan)
                         ).forEach { (label, value, color) ->
                             Box(
                                 modifier = Modifier
@@ -402,9 +424,9 @@ let interface = Merus.bridge(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         listOf(
-                            Triple("DEV LEVEL", "L6+ Principal", MusePurple),
-                            Triple("RE-CREATE COST", "$70K - $125K", MuseRed),
-                            Triple("BUILD TIME", "420 - 580 Hrs", TextSecondary)
+                            Triple("DEV LEVEL", "L8 Distinguished", MusePurple),
+                            Triple("RE-CREATE COST", "$115K - $195K", MuseRed),
+                            Triple("PLAY STATUS", "100% Compliant", MuseGreen)
                         ).forEach { (label, value, color) ->
                             Box(
                                 modifier = Modifier

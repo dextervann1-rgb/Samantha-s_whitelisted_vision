@@ -183,6 +183,34 @@ fun Dime10MarketplaceScreen(
                         }
                     }
                 }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Play Store Blockchain Policy Non-Custodial Guardrail Banner
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(MuseGreen.copy(alpha = 0.08f))
+                        .border(1.dp, MuseGreen.copy(alpha = 0.35f), RoundedCornerShape(8.dp))
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.VerifiedUser,
+                        contentDescription = "Play Web3 Guardrail",
+                        tint = MuseGreen,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "Non-custodial IP utility simulator • Transparent 12.5% VFV host fee • Zero loot boxes or speculative yield claims.",
+                        color = TextSecondary,
+                        fontSize = 9.sp,
+                        fontFamily = FontFamily.Monospace,
+                        lineHeight = 12.sp
+                    )
+                }
             }
         }
 

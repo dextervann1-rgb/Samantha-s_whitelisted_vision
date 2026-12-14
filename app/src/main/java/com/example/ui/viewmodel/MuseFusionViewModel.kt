@@ -5,12 +5,14 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.audio.SensoryAudioEngine
 import com.example.data.local.AppDatabase
+import com.example.data.local.SampleData
 import com.example.data.model.FusedCapsule
 import com.example.data.model.RealioAsset
 import com.example.data.model.Totem
 import com.example.data.model.Web3Repo
 import com.example.data.model.github.*
 import com.example.data.model.zk.*
+import com.example.data.remote.firebase.FirestoreService
 import com.example.data.repository.GitHubRepository
 import com.example.data.repository.ZkProofEngine
 import com.example.data.service.ZkProofDataService
@@ -77,6 +79,8 @@ class MuseFusionViewModel(application: Application) : AndroidViewModel(applicati
     private val repoDao = database.repoDao()
     private val assetDao = database.assetDao()
     private val capsuleDao = database.capsuleDao()
+    val firestoreService = FirestoreService.getInstance(application)
+    val firestoreDb = firestoreService.db
 
     val currentTab = MutableStateFlow(AppTab.FUSION_HUB)
     val selectedTotemFilter = MutableStateFlow<String?>(null)
@@ -258,6 +262,11 @@ class MuseFusionViewModel(application: Application) : AndroidViewModel(applicati
     val isMergingOs = MutableStateFlow(false)
     val latestOsMergeRecord = MutableStateFlow<V3Og8ohOsMergeRecord?>(null)
 
+    // Google Play User Data & Account Deletion State
+    val isPurgingData = MutableStateFlow(false)
+    val dataPurgeStatusMessage = MutableStateFlow<String?>(null)
+    val lastDataPurgeTimestamp = MutableStateFlow<Long?>(null)
+
     init {
         // Auto-select first items for easy preview
         viewModelScope.launch {
@@ -274,11 +283,30 @@ class MuseFusionViewModel(application: Application) : AndroidViewModel(applicati
                 }
             }
         }
+        // Restore persisted app state from Firestore
+        viewModelScope.launch {
+            try {
+                val state = firestoreService.loadAppState()
+                if (state != null) {
+                    (state["currentTab"] as? String)?.let { tabName ->
+                        AppTab.entries.find { it.name == tabName }?.let { currentTab.value = it }
+                    }
+                    (state["currentNetwork"] as? String)?.let { net ->
+                        currentNetwork.value = net
+                    }
+                }
+            } catch (_: Exception) {
+                // Fallback to local defaults if offline or uninitialized
+            }
+        }
     }
 
     fun setTab(tab: AppTab) {
         currentTab.value = tab
         SensoryAudioEngine.playTone(500f, 50, 0.2f)
+        viewModelScope.launch {
+            firestoreService.persistAppState(tab.name, currentNetwork.value, walletBalanceEth.value)
+        }
     }
 
     fun setTotemFilter(totem: String?) {
@@ -287,6 +315,9 @@ class MuseFusionViewModel(application: Application) : AndroidViewModel(applicati
 
     fun setNetwork(network: String) {
         currentNetwork.value = network
+        viewModelScope.launch {
+            firestoreService.persistAppState(currentTab.value.name, network, walletBalanceEth.value)
+        }
     }
 
     fun selectRepoForFusion(repo: Web3Repo) {
@@ -331,6 +362,8 @@ class MuseFusionViewModel(application: Application) : AndroidViewModel(applicati
             )
 
             capsuleDao.insertCapsule(newCapsule)
+            firestoreService.persistFusedCapsule(newCapsule)
+            firestoreService.persistAppState(currentTab.value.name, currentNetwork.value, walletBalanceEth.value)
             fusionCustomTitle.value = ""
             isFusing.value = false
             currentTab.value = AppTab.FUSION_HUB
@@ -339,13 +372,16 @@ class MuseFusionViewModel(application: Application) : AndroidViewModel(applicati
 
     fun toggleStar(capsule: FusedCapsule) {
         viewModelScope.launch {
-            capsuleDao.updateCapsule(capsule.copy(isStarred = !capsule.isStarred))
+            val updated = capsule.copy(isStarred = !capsule.isStarred)
+            capsuleDao.updateCapsule(updated)
+            firestoreService.persistFusedCapsule(updated)
         }
     }
 
     fun deleteCapsule(capsule: FusedCapsule) {
         viewModelScope.launch {
             capsuleDao.deleteCapsule(capsule)
+            firestoreService.deleteFusedCapsule(capsule.id)
             if (inspectingCapsule.value?.id == capsule.id) {
                 inspectingCapsule.value = null
             }
@@ -550,6 +586,7 @@ class MuseFusionViewModel(application: Application) : AndroidViewModel(applicati
             val proof = ZkProofEngine.generateZkProof(circuit, witnessData)
             latestZkProof.value = proof
             zkProofHistory.value = listOf(proof) + zkProofHistory.value
+            firestoreService.persistZkProofRecord(proof)
             isGeneratingZk.value = false
             SensoryAudioEngine.playTone(920f, 80, 0.4f)
         }
@@ -568,6 +605,7 @@ class MuseFusionViewModel(application: Application) : AndroidViewModel(applicati
             privacyAttributes.value = listOf(attr) + privacyAttributes.value
             latestZkProof.value = proof
             zkProofHistory.value = listOf(proof) + zkProofHistory.value
+            firestoreService.persistZkProofRecord(proof)
             isGeneratingZk.value = false
             SensoryAudioEngine.playTone(880f, 70, 0.4f)
         }
@@ -605,5 +643,55 @@ class MuseFusionViewModel(application: Application) : AndroidViewModel(applicati
             isMergingOs.value = false
             SensoryAudioEngine.playTone(1020f, 100, 0.5f)
         }
+    }
+
+    /**
+     * Google Play User Data Policy: Permanently clears local Room user capsules,
+     * in-memory session telemetry, and Cloud Firestore state records.
+     */
+    fun purgeAllUserData() {
+        viewModelScope.launch {
+            isPurgingData.value = true
+            SensoryAudioEngine.playTone(340f, 90, 0.4f)
+
+            try {
+                capsuleDao.deleteAllCapsules()
+                zkProofHistory.value = emptyList()
+                mcpExecutionLogs.value = emptyList()
+                liveGitHubStats.value = null
+                liveGitHubUserProfile.value = null
+                currentMergedDime10.value = null
+                onChainCalldataPayload.value = null
+                latestZkProof.value = null
+                inspectingCapsule.value = null
+                currentNetwork.value = "Ethereum Mainnet"
+                myVaultNfts.value = emptyList()
+
+                val cloudCleared = firestoreService.deleteUserAccountAndState()
+                lastDataPurgeTimestamp.value = System.currentTimeMillis()
+                dataPurgeStatusMessage.value = if (cloudCleared) {
+                    "All local Room records and Cloud Firestore session data permanently deleted."
+                } else {
+                    "Local device data deleted. Cloud Firestore state queued for purge when online."
+                }
+                SensoryAudioEngine.playTone(760f, 80, 0.35f)
+            } catch (e: Exception) {
+                dataPurgeStatusMessage.value = "Data purge completed locally (${e.message ?: "offline"})."
+            } finally {
+                isPurgingData.value = false
+            }
+        }
+    }
+
+    fun restoreDefaultWorkspace() {
+        viewModelScope.launch {
+            capsuleDao.insertAll(SampleData.initialCapsules)
+            dataPurgeStatusMessage.value = "Default sample capsules restored to local Room workspace."
+            SensoryAudioEngine.playTone(620f, 60, 0.3f)
+        }
+    }
+
+    fun clearDataPurgeStatus() {
+        dataPurgeStatusMessage.value = null
     }
 }

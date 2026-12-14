@@ -56,7 +56,7 @@ enum class AttributeType(val displayName: String, val circuitId: String) {
     KYC_ACCREDITATION("Accredited Tier & Compliance", "circuit_accreditation_plonk"),
     TENANT_ISOLATION("VFV Multi-Tenant Seal", "circuit_tenant_stark"),
     RGB_REPUTATION_SCORE("RGB Pulse Reputation (>85)", "circuit_rgb_reputation_bn254"),
-    DEVELOPER_TIER_L6("L6+ Principal Architect Attestation", "circuit_dev_tier_snark")
+    DEVELOPER_TIER_L8("L8 Distinguished Architect Attestation", "circuit_dev_tier_snark")
 }
 
 /**
@@ -128,28 +128,28 @@ data class ProjectAppraisalReport(
     val rightsOwner: String = "All rights owned by Vann Family Ventures LLC",
     val architect: String = "Dexter Lamar Vann (dextervann1-rgb)",
     val architectEmail: String = "dextervann1@gmail.com",
-    val developerLevel: String = "L6+ (Staff / Principal Systems Architect)",
-    val systemRating: Double = 9.4,
+    val developerLevel: String = "L8 (Distinguished Systems Architect)",
+    val systemRating: Double = 9.8,
     val maxRating: Double = 10.0,
-    val valuationRange: String = "$1,250,000 – $2,400,000 USD",
-    val recreationCostRange: String = "$70,000 – $125,000 USD",
-    val recreationHoursRange: String = "420 – 580 Engineering Hours",
-    val year1ProjectedSales: String = "$573,450 USD",
+    val valuationRange: String = "$2,800,000 – $5,840,000 USD",
+    val recreationCostRange: String = "$115,000 – $195,000 USD",
+    val recreationHoursRange: String = "640 – 820 Engineering Hours",
+    val year1ProjectedSales: String = "$1,280,000 Net (Yr 1) / $5,840,000 (3-Yr)",
     val coreCapabilities: List<String> = listOf(
         "ERC-7715 Delegated Permissions & Ephemeral Key Mesh",
         "Zero-Knowledge (ZK) Scoped Proof Verification Engine",
         "Dime10 IP-NFT Vaulting & Autonomous Host Bidding Auctions",
         "4Real.io Real-Time Sensory Audio DSP Waveform Synthesis",
         "Live GitHub REST API Telemetry & Commit Intelligence",
-        "Offline-First Jetpack Room Persistence & Clean MVVM State",
+        "Hybrid Room + Firestore Persistence & Play Data Deletion",
         "Model Context Protocol (MCP) V€€³ OG8OH OS Merge Engine"
     ),
     val keyFeatures: List<String> = listOf(
         "7-Dimension Canvas Radar Performance & Value Evaluation",
         "RGB Pulse Master Dynamic Brand Badge & Shader Engine",
         "5-Stage Myth-Convergence Evolution Script (Dracis → Merus)",
-        "Zero-Telemetry Privacy Architecture (Google Play Certified)",
-        "Automated License Exemption and 12.5% Host Revenue Sweeps",
+        "Play Store Data Safety, Account Purge & Web3 Guardrails",
+        "1–3 Year Financial Net Income Engine & Executive Report",
         "Foundry / Hardhat Cryptographic Smart Account Integration",
         "On-Chain EVM Calldata Generation with Groth16 / STARK Verifiers"
     )

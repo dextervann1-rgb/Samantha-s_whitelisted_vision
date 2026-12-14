@@ -58,4 +58,7 @@ interface CapsuleDao {
 
     @Delete
     suspend fun deleteCapsule(capsule: FusedCapsule)
+
+    @Query("DELETE FROM fused_capsules")
+    suspend fun deleteAllCapsules()
 }

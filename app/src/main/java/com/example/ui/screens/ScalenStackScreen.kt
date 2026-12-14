@@ -125,7 +125,7 @@ fun ScalenStackScreen(
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                text = "9.4 / 10",
+                                text = "${report.systemRating} / 10",
                                 color = GoldAccent,
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Black,
